@@ -43,6 +43,11 @@ carries the changes below.
     into `lib\` and starts the game there, with `%APPDATA%\gharena` as its
     settings and save folder (the game's first argument names it).
   - `asciiverse/stage.sh <target>` lays out the Windows archive.
+- macOS ARM64 on the Intel runner (since v1.310+20240929-av.3; GitHub's arm64 macOS
+  runners were often not available): `asciiverse/build-macos-arm64.sh`
+  builds a Free Pascal 3.2.2 aarch64-darwin cross compiler, RTL and
+  packages from the release source with Homebrew's fpc and Xcode's
+  tools, then `gharena` with it. No source change.
 - `.github/workflows/release.yml`: builds all of it on a tag.
 
 ## Not built
