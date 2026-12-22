@@ -27,8 +27,24 @@ carries the changes below.
   `gearhead-arena`, installed in /usr/lib/gharena.
 - `asciiverse/record-preview.sh`, `asciiverse/drive.py`: the catalog
   preview, played by a script in a tmux pane.
+- Windows x64 and ARM64 (since v1.310+20240929-av.3), the same ASCII
+  version, which draws in the Windows console through Free Pascal's
+  Video and Keyboard units (upstream's own code also has Windows
+  settings: `%USERPROFILE%\gharena` by default):
+  - `asciiverse/build-windows.sh` cross-compiles both on Linux. Free
+    Pascal 3.2 has no ARM64 Windows target, so it builds a Free Pascal
+    development compiler (3.3.1, pinned by commit) from source, with its
+    win64 cross compilers for x86-64 and AArch64, RTL and packages
+    (clang is the AArch64 assembler); Free Pascal links Windows programs
+    itself, and they import only `kernel32` and `user32`. The game's
+    source needed no change for it.
+  - `asciiverse/gharena-win.pas`: the start program, `gharena.exe` at the
+    top of the archive, doing what `asciiverse/gharena` does: it changes
+    into `lib\` and starts the game there, with `%APPDATA%\gharena` as its
+    settings and save folder (the game's first argument names it).
+  - `asciiverse/stage.sh <target>` lays out the Windows archive.
 - `.github/workflows/release.yml`: builds all of it on a tag.
 
 ## Not built
 
-- Windows, and the SDL (graphical) version.
+- The SDL (graphical) version.
